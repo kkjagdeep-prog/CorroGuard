@@ -2651,3 +2651,89 @@ document.addEventListener("DOMContentLoaded", function () {
 /* ==========================================
    END OF CORROGUARD JAVASCRIPT
 ========================================== */
+
+
+/* ==========================================
+   16. ACCESSIBLE LIGHT / DARK APPEARANCE
+   Presentation-only: does not alter calculations or feature state.
+========================================== */
+document.addEventListener("DOMContentLoaded", function () {
+    const themeToggle = document.getElementById("themeToggle");
+    const root = document.documentElement;
+
+    function applyCorroGuardTheme(theme, persist) {
+        const nextTheme = theme === "dark" ? "dark" : "light";
+        root.setAttribute("data-theme", nextTheme);
+
+        if (persist) {
+            try {
+                localStorage.setItem("corroguard-theme", nextTheme);
+            } catch (error) {
+                // Theme still works for the current page when storage is unavailable.
+            }
+        }
+
+        if (themeToggle) {
+            const isDark = nextTheme === "dark";
+            themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+            themeToggle.setAttribute("aria-pressed", String(isDark));
+            themeToggle.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+        }
+
+        if (typeof Chart !== "undefined" && Chart.instances) {
+            const styles = getComputedStyle(root);
+            const textColor = styles.getPropertyValue("--text").trim() || (nextTheme === "dark" ? "#ece9e1" : "#292d29");
+            const mutedColor = styles.getPropertyValue("--muted").trim() || (nextTheme === "dark" ? "#a5aaa3" : "#727970");
+            const gridColor = styles.getPropertyValue("--rule").trim() || (nextTheme === "dark" ? "#3a403b" : "#dedfd7");
+
+            Chart.defaults.color = mutedColor;
+            Chart.defaults.borderColor = gridColor;
+
+            Object.values(Chart.instances).forEach(function (chart) {
+                if (!chart || !chart.options) return;
+                chart.options.color = textColor;
+                if (chart.options.scales) {
+                    Object.values(chart.options.scales).forEach(function (scale) {
+                        if (!scale) return;
+                        if (scale.ticks) scale.ticks.color = mutedColor;
+                        if (scale.grid) scale.grid.color = gridColor;
+                        if (scale.title) scale.title.color = mutedColor;
+                    });
+                }
+                chart.update("none");
+            });
+        }
+
+        document.dispatchEvent(new CustomEvent("corroguard:themechange", { detail: { theme: nextTheme } }));
+    }
+
+
+    // The original page contains two editorial views of the same impact data.
+    // Mirror the original Chart.js configuration into the secondary view.
+    const primaryCanvas = document.getElementById("impactChart");
+    const secondaryCanvas = document.getElementById("impactChartSecondary");
+    if (primaryCanvas && secondaryCanvas && typeof Chart !== "undefined") {
+        const primaryChart = Chart.getChart(primaryCanvas);
+        if (primaryChart && !Chart.getChart(secondaryCanvas)) {
+            try {
+                const secondaryConfig = JSON.parse(JSON.stringify({
+                    type: primaryChart.config.type,
+                    data: primaryChart.config.data,
+                    options: primaryChart.config.options
+                }));
+                new Chart(secondaryCanvas, secondaryConfig);
+            } catch (error) {
+                console.warn("The secondary impact chart could not be initialized.", error);
+            }
+        }
+    }
+
+    applyCorroGuardTheme(root.getAttribute("data-theme") || "light", false);
+
+    if (themeToggle) {
+        themeToggle.addEventListener("click", function () {
+            const current = root.getAttribute("data-theme") || "light";
+            applyCorroGuardTheme(current === "dark" ? "light" : "dark", true);
+        });
+    }
+});
