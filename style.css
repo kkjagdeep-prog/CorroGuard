@@ -3541,3 +3541,308 @@ html[data-theme="dark"] .coating-result { background: var(--surface) !important;
 
 }
 
+
+
+/* ==========================================================
+   CORROGUARD EDITORIAL REDESIGN
+   Presentation layer only — feature and calculation logic unchanged.
+   ========================================================== */
+:root {
+    --paper: #f3f1eb;
+    --surface: #fbfaf6;
+    --surface-alt: #e9e7df;
+    --text: #252a28;
+    --muted: #6e746e;
+    --rule: #d2d2c9;
+    --accent: #a85d39;
+    --accent-soft: #ead8cb;
+    --ink: #252a28;
+    --shadow: 0 14px 38px rgba(31, 35, 31, .07);
+    --radius: 3px;
+}
+html[data-theme="dark"] {
+    --paper: #1d211f;
+    --surface: #252a27;
+    --surface-alt: #303632;
+    --text: #e9e8df;
+    --muted: #a5aaa1;
+    --rule: #414943;
+    --accent: #d18a61;
+    --accent-soft: #49372d;
+    --ink: #e9e8df;
+    --shadow: 0 14px 38px rgba(0, 0, 0, .2);
+}
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'IBM Plex Sans', sans-serif !important;
+    background: var(--paper) !important;
+    color: var(--text) !important;
+    letter-spacing: .005em;
+}
+::selection { background: var(--accent-soft); color: var(--text); }
+.navbar {
+    min-height: 70px !important;
+    height: auto !important;
+    padding: 0 5.5% !important;
+    background: var(--paper) !important;
+    border-bottom: 1px solid var(--rule);
+    box-shadow: none !important;
+}
+.logo {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 22px !important;
+    letter-spacing: -.07em;
+    color: var(--text) !important;
+}
+.logo-icon { color: var(--accent) !important; }
+.logo span:last-child { color: var(--text) !important; }
+.main-nav { gap: clamp(12px, 1.65vw, 25px) !important; }
+.main-nav a, .nav-dropdown-title {
+    color: var(--muted) !important;
+    font-family: 'IBM Plex Mono', monospace !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+}
+.main-nav a:hover, .nav-dropdown-title:hover { color: var(--accent) !important; }
+.theme-toggle {
+    color: var(--muted) !important;
+    border: 1px solid var(--rule) !important;
+    border-radius: 2px !important;
+    background: transparent !important;
+}
+.nav-button {
+    background: var(--text) !important;
+    color: var(--paper) !important;
+    border-radius: 2px !important;
+    font-family: 'IBM Plex Mono', monospace !important;
+    font-size: 10px !important;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    box-shadow: none !important;
+}
+.nav-button:hover { background: var(--accent) !important; transform: none !important; }
+.dropdown-content {
+    background: var(--surface) !important;
+    border: 1px solid var(--rule);
+    border-radius: 2px !important;
+    box-shadow: var(--shadow) !important;
+}
+.hero {
+    position: relative;
+    min-height: 610px !important;
+    padding: clamp(66px, 8vw, 112px) 8% !important;
+    grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr) !important;
+    gap: clamp(34px, 6vw, 90px) !important;
+    background: var(--paper) !important;
+    color: var(--text) !important;
+    border-bottom: 1px solid var(--rule);
+}
+.hero::before {
+    content: "CORROSION / MATERIALS / ENVIRONMENT";
+    position: absolute;
+    top: 26px;
+    right: 8%;
+    color: var(--muted);
+    font: 10px 'IBM Plex Mono', monospace;
+    letter-spacing: .12em;
+}
+.eyebrow {
+    gap: 12px !important;
+    margin-bottom: 26px !important;
+    color: var(--accent) !important;
+    font: 500 10px 'IBM Plex Mono', monospace !important;
+    letter-spacing: .12em !important;
+}
+.eyebrow-rule { width: 27px; height: 1px; background: var(--accent); display: inline-block; }
+.live-dot { display: none !important; }
+.hero h1 {
+    max-width: 720px;
+    color: var(--text) !important;
+    font: 500 clamp(43px, 5.5vw, 76px)/.99 'Space Grotesk', sans-serif !important;
+    letter-spacing: -.075em !important;
+}
+.hero h1 span { color: var(--accent) !important; }
+.hero-content > p {
+    max-width: 470px !important;
+    color: var(--muted) !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+}
+.hero-buttons { gap: 10px !important; margin-top: 30px !important; }
+.primary-button, .secondary-button {
+    border-radius: 2px !important;
+    font: 500 10px 'IBM Plex Mono', monospace !important;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    box-shadow: none !important;
+}
+.primary-button { background: var(--text) !important; color: var(--paper) !important; }
+.primary-button:hover { background: var(--accent) !important; transform: none !important; }
+.secondary-button {
+    background: transparent !important;
+    color: var(--text) !important;
+    border: 1px solid var(--rule) !important;
+}
+.secondary-button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+.hero-stats {
+    display: flex !important;
+    gap: 0 !important;
+    margin-top: 54px !important;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+}
+.hero-stats > div { min-width: 112px; padding-right: 24px; margin-right: 24px; border-right: 1px solid var(--rule); }
+.hero-stats > div:last-child { border: 0; }
+.hero-stats h3 {
+    color: var(--text) !important;
+    font: 500 27px 'Space Grotesk', sans-serif !important;
+    letter-spacing: -.06em;
+}
+.hero-stats p {
+    color: var(--muted) !important;
+    font: 9px 'IBM Plex Mono', monospace !important;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.hero-visual { align-items: center !important; justify-content: center !important; }
+.corrosion-plate {
+    width: min(100%, 570px);
+    margin: 0;
+    padding: 18px 20px 14px;
+    background: var(--surface) !important;
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow);
+}
+.plate-heading, .corrosion-plate figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font: 9px 'IBM Plex Mono', monospace;
+    letter-spacing: .08em;
+}
+.plate-heading { padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.corrosion-specimen { display: block; width: 100%; height: auto; margin: 8px 0 2px; }
+.corrosion-plate figcaption { padding-top: 12px; border-top: 1px solid var(--rule); font-size: 8px; }
+.section, .corrosion-types, .case-studies, .quiz-section {
+    background: var(--paper) !important;
+    color: var(--text) !important;
+}
+.section { padding: clamp(64px, 8vw, 108px) 8% !important; }
+.section-heading { max-width: 760px; margin-bottom: 42px !important; }
+.section-tag {
+    color: var(--accent) !important;
+    font: 500 10px 'IBM Plex Mono', monospace !important;
+    letter-spacing: .12em !important;
+}
+.section-heading h2 {
+    color: var(--text) !important;
+    font: 500 clamp(31px, 4vw, 48px)/1.08 'Space Grotesk', sans-serif !important;
+    letter-spacing: -.06em !important;
+}
+.section-heading p { color: var(--muted) !important; max-width: 620px; }
+.dashboard-section { border-bottom: 1px solid var(--rule); }
+.dashboard-stats {
+    gap: 0 !important;
+    background: transparent !important;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+}
+.dashboard-card {
+    min-height: 150px !important;
+    padding: 25px 28px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-right: 1px solid var(--rule) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+.dashboard-card:last-child { border-right: 0 !important; }
+.dashboard-card-icon { color: var(--accent) !important; background: transparent !important; }
+.dashboard-card h3 { color: var(--text) !important; font: 500 35px 'Space Grotesk', sans-serif !important; }
+.dashboard-card p { color: var(--muted) !important; font: 9px 'IBM Plex Mono', monospace !important; letter-spacing: .06em; text-transform: uppercase; }
+.dashboard-lower { gap: 0 !important; border-bottom: 1px solid var(--rule); }
+.dashboard-info-card {
+    padding: 32px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-right: 1px solid var(--rule) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+.dashboard-info-card:last-child { border-right: 0 !important; }
+.dashboard-info-card h3, .about-card h3, .material-card h3, .corrosion-card h3,
+.case-card h3, .prevention-card h3, .experiment-card h3 {
+    color: var(--text) !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    letter-spacing: -.035em;
+}
+.dashboard-links a {
+    border-bottom: 1px solid var(--rule) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--text) !important;
+    padding: 13px 0 !important;
+}
+.dashboard-links a:hover { color: var(--accent) !important; background: transparent !important; }
+.about-card, .prevention-card, .material-card, .corrosion-card, .case-card, .experiment-card,
+.calculator-panel, .result-panel, .rate-estimator-panel, .compatibility-panel,
+.recommendation-panel, .coating-form, .coating-result, .quiz-container,
+.chart-panel, .impact-chart-container {
+    background: var(--surface) !important;
+    border: 1px solid var(--rule) !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+}
+input, select, textarea {
+    background: var(--paper) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--rule) !important;
+    border-radius: 2px !important;
+}
+button { border-radius: 2px; }
+.footer { background: #252a28 !important; color: #f3f1eb !important; }
+html[data-theme="dark"] .footer { background: #151917 !important; }
+html[data-theme="dark"] .hero { background: var(--paper) !important; }
+html[data-theme="dark"] .corrosion-specimen text { fill: #c5c9c0; }
+html[data-theme="dark"] .corrosion-plate { background: var(--surface) !important; }
+@media (max-width: 1100px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr) !important; }
+}
+@media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr !important; }
+    .hero-visual { justify-content: flex-start !important; }
+    .corrosion-plate { max-width: 620px; }
+    .dashboard-info-card { border-right: 0 !important; border-bottom: 1px solid var(--rule) !important; }
+}
+@media (max-width: 600px) {
+    .navbar { padding: 12px 18px !important; }
+    .hero { padding: 72px 24px 56px !important; }
+    .hero::before { right: 24px; font-size: 8px; }
+    .hero h1 { font-size: clamp(42px, 12vw, 58px) !important; }
+    .hero-stats > div { min-width: 0; padding-right: 13px; margin-right: 13px; }
+    .hero-stats h3 { font-size: 23px !important; }
+    .corrosion-plate { padding: 12px 10px 10px; }
+    .plate-heading, .corrosion-plate figcaption { font-size: 7px; }
+    .dashboard-card { border-bottom: 1px solid var(--rule) !important; }
+}
+
+
+/* Real corrosion photograph in the homepage hero. */
+.corrosion-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    height: auto;
+    max-height: 430px;
+    margin: 8px 0 2px;
+    object-fit: cover;
+    object-position: center;
+    background: #343a35;
+    filter: saturate(.88) contrast(1.04);
+}
+@media (max-width: 600px) {
+    .corrosion-photo { aspect-ratio: 4 / 3; max-height: 340px; }
+}
