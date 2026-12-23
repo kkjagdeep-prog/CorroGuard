@@ -3828,3 +3828,21 @@ html[data-theme="dark"] .corrosion-plate { background: var(--surface) !important
     .plate-heading, .corrosion-plate figcaption { font-size: 7px; }
     .dashboard-card { border-bottom: 1px solid var(--rule) !important; }
 }
+
+
+/* Real corrosion photograph in the homepage hero. */
+.corrosion-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    height: auto;
+    max-height: 430px;
+    margin: 8px 0 2px;
+    object-fit: cover;
+    object-position: center;
+    background: #343a35;
+    filter: saturate(.88) contrast(1.04);
+}
+@media (max-width: 600px) {
+    .corrosion-photo { aspect-ratio: 4 / 3; max-height: 340px; }
+}
